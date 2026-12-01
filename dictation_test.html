@@ -120,7 +120,6 @@
             margin-top: 1.5rem;
             padding: 1rem;
             border-radius: 8px;
-            border-left: 3px solid #d32f2f;
             background: #f5f5f5;
         }
 
@@ -279,7 +278,8 @@
 
         .banner-title { background: none; color: #1a1a1a; text-align: center; font-weight: 700; font-size: 26px; letter-spacing: 0.02em; line-height: 1.3; margin: 0 0 12px; padding: 4px 0; }
         .part-bar { background: #005f5f; color: #ffffff; text-align: center; font-weight: 700; font-size: 22px; letter-spacing: 0.02em; padding: 12px 16px; border-radius: 8px; margin: 0 0 16px; box-shadow: 0 2px 6px rgba(0, 95, 95, 0.3); }
-        .replace-btn { display: block; margin: 16px 0 0 auto; }
+        .replace-emoji { font-size: 1.5em; line-height: 1; vertical-align: middle; }
+        .replace-btn { display: block; margin: 16px 0 0 auto; min-width: 260px; padding: 0.75rem 2rem; font-size: 17px; }
         .diff-label { font-size: 14px; color: #666; font-weight: 600; margin: 12px 0 6px; }
         .diff-row { font-family: Monaco, Consolas, monospace; font-size: 22px; white-space: nowrap; overflow-x: auto; }
         .diff-cell { display: inline-block; min-width: 14px; text-align: center; }
@@ -708,7 +708,8 @@
                 const allDone = list.every(q => isAnsweredQ(q, answers));
                 return (
                     <div className="container">
-                        <div className="banner-title">Audio Listening Experiment</div>
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div className="progress-bar" style={{ visibility: 'hidden' }}></div>
                         <div className="card">
                             <h2 style={{ marginBottom: '0.5rem' }}>{title}</h2>
                             <p style={{ fontSize: '16px', color: '#1a1a1a', marginBottom: '1.5rem', lineHeight: 1.6 }}>{intro}</p>
@@ -1075,8 +1076,9 @@
             // ========== 说明页 + Prolific ID 输入 ==========
             if (stage === 'intro') {
                 return (
-                    <div className="container page-lower">
-                        <div className="banner-title">Audio Listening Experiment</div>
+                    <div className="container">
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div className="progress-bar" style={{ visibility: 'hidden' }}></div>
                         <div className="card">
                             <h2 style={{ marginBottom: '1.25rem' }}>Welcome to the Audio Listening Experiment</h2>
 
@@ -1096,7 +1098,7 @@
                                 <li><b><u>Do not refresh the page.</u></b> Complete the study in one session.</li>
                                 <li>While answering, do not use a spell checker, reference materials, or look up words online.</li>
                                 <li><b><u>Your answers and the timing of your typing and clicks are recorded for research only.</u></b></li>
-                                <li><b><u>You may be invited to a short follow-up test about 2 weeks later.</u></b></li>
+                                <li><b><u>You may be invited to a short follow-up test about 2 weeks later (about 15 minutes).</u></b></li>
                             </ul>
 
                             <h3 style={{ fontSize: '21px', marginBottom: '0.5rem' }}>🆔 Please enter your Prolific ID:</h3>
@@ -1126,8 +1128,9 @@
             // ========== 过渡页：有反馈的测试结束 → 问卷 A ==========
             if (stage === 'transitionA') {
                 return (
-                    <div className="container page-lower">
-                        <div className="banner-title">Audio Listening Experiment</div>
+                    <div className="container">
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div className="progress-bar" style={{ visibility: 'hidden' }}></div>
                         <div className="card">
                             <div className="completion-screen">
                                 <h2>Next: a short questionnaire</h2>
@@ -1157,8 +1160,9 @@
             // ========== 过渡页：即时后测结束 → 问卷 B ==========
             if (stage === 'transitionB') {
                 return (
-                    <div className="container page-lower">
-                        <div className="banner-title">Audio Listening Experiment</div>
+                    <div className="container">
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div className="progress-bar" style={{ visibility: 'hidden' }}></div>
                         <div className="card">
                             <div className="completion-screen">
                                 <h2>Next: a few short questions</h2>
@@ -1189,8 +1193,9 @@
             if (stage === 'saving' && summary) {
                 const failed = uploadState.pending > 0 && uploadState.sending === 0;
                 return (
-                    <div className="container page-lower">
-                        <div className="banner-title">Audio Listening Experiment</div>
+                    <div className="container">
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div className="progress-bar" style={{ visibility: 'hidden' }}></div>
                         <div className="card">
                             <div className="completion-screen">
                                 <h2>Saving your responses...</h2>
@@ -1219,8 +1224,9 @@
             // ========== 转换页：有反馈的测试结束 → 无反馈的听力测试 ==========
             if (stage === 'transition') {
                 return (
-                    <div className="container page-lower">
-                        <div className="banner-title">Audio Listening Experiment</div>
+                    <div className="container">
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div className="progress-bar" style={{ visibility: 'hidden' }}></div>
                         <div className="card">
                             <div className="completion-screen">
                                 <h2>Next: Listening Test (50 questions)</h2>
@@ -1315,7 +1321,7 @@
                                     onClick={handleReplaceWithCorrect}
                                     style={{ background: '#1976d2' }}
                                 >
-                                    🔁 Replace with correct spelling
+                                    <span className="replace-emoji">🔁</span> Replace with correct spelling
                                 </button>
                             </div>
                         )}
@@ -1324,7 +1330,7 @@
                             <button 
                                 className="button-primary" 
                                 onClick={handleNext}
-                                style={{ marginTop: '2rem', width: '100%' }}
+                                style={{ marginTop: '2rem', width: '100%', padding: '1.1rem 1.5rem', fontSize: '18px' }}
                             >
                                 {currentIndex === QUESTIONS.length - 1 ? 'Finish Test →' : 'Next Question →'}
                             </button>
