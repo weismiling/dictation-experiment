@@ -68,11 +68,11 @@
 
         button {
             padding: 0.75rem 1.5rem;
-            font-size: 16px;
+            font-size: 18px;
             border: none;
             border-radius: 6px;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 700;
             transition: all 0.2s;
         }
 
@@ -160,11 +160,15 @@
 
         .completion-screen {
             text-align: center;
-            padding: 2rem;
+            padding: 3rem 2rem;
+        }
+
+        .page-lower {
+            padding-top: 3rem;
         }
 
         .completion-screen h2 {
-            font-size: 28px;
+            font-size: 32px;
             color: #2e7d32;
             margin-bottom: 1rem;
         }
@@ -316,7 +320,7 @@
             { word: "minuscule", sentence: "The chance of the error happening again was ________." },
         ];
         // 两周后测试使用固定的替代顺序（同一批单词、音频和句子，只改变出现顺序，与即时后测顺序不同）
-        const DELAYED_ORDER = [26, 14, 24, 44, 43, 30, 1, 20, 9, 29, 16, 18, 31, 12, 8, 47, 41, 40, 6, 27, 34, 42, 35, 49, 15, 2, 13, 7, 3, 28, 19, 32, 37, 25, 45, 36, 39, 46, 23, 10, 48, 0, 4, 21, 5, 38, 22, 17, 11, 33];
+        const DELAYED_ORDER = [28, 11, 43, 4, 32, 40, 0, 45, 30, 7, 6, 21, 38, 37, 20, 47, 29, 39, 41, 34, 35, 15, 8, 25, 17, 10, 27, 26, 42, 13, 46, 12, 48, 3, 31, 36, 44, 9, 24, 22, 19, 49, 33, 1, 16, 2, 23, 14, 5, 18];
         const QUESTIONS = DELAYED_ORDER.map(i => QUESTIONS_BASE[i]);
 
         // 只接受指定的形式：8 个空格允许过去式/原型或单数/复数，其余只接受原词
@@ -813,20 +817,20 @@
             // ========== 说明页 + Prolific ID 输入 ==========
             if (stage === 'intro') {
                 return (
-                    <div className="container">
+                    <div className="container page-lower">
                         <div className="banner-title">Follow-up Spelling Test</div>
                         <div className="card">
                             <h2 style={{ marginBottom: '1.25rem' }}>Welcome to the Follow-up Spelling Test</h2>
 
-                            <p style={{ fontSize: '19px', lineHeight: 1.6, marginBottom: '0.75rem' }}><b>Time:</b> about 15 minutes</p>
-                            <p style={{ fontSize: '19px', lineHeight: 1.6, marginBottom: '0.75rem' }}>Please use a desktop computer, with headphones, in a quiet place.</p>
+                            <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}><b>Time:</b> about 15 minutes</p>
+                            <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}>Please use a desktop computer, with headphones, in a quiet place.</p>
 
-                            <p style={{ fontSize: '19px', lineHeight: 1.6, marginBottom: '0.75rem' }}>You will hear 50 words and type each one into a sentence. There is no feedback in this test.</p>
+                            <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}>You will hear 50 words and type each one into a sentence. There is no feedback in this test.</p>
 
-                            <p style={{ fontSize: '19px', lineHeight: 1.6, marginBottom: '0.75rem' }}>The audio plays automatically when each question appears. If it does not play, click "Play Audio". You can replay it as many times as you like.</p>
+                            <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}>The audio plays automatically when each question appears. If it does not play, click "Play Audio". You can replay it as many times as you like.</p>
 
                                                         <h3 style={{ fontSize: '21px', marginBottom: '0.5rem' }}>Notes:</h3>
-                            <ul style={{ paddingLeft: '1.25rem', lineHeight: 1.8, fontSize: '19px', marginBottom: '1.25rem' }}>
+                            <ul style={{ paddingLeft: '1.25rem', lineHeight: 1.8, fontSize: '21px', marginBottom: '1.25rem' }}>
                                 <li>Keep a stable internet connection.</li>
                                 <li><b>Do not refresh the page. Complete the study in one session.</b></li>
                                 <li>While answering, do not use a spell checker, reference materials, or look up words online.</li>
@@ -834,7 +838,7 @@
                             </ul>
 
                             <h3 style={{ fontSize: '21px', marginBottom: '0.5rem' }}>🆔 Please enter your Prolific ID:</h3>
-                            <p style={{ fontSize: '19px', color: '#1a1a1a', lineHeight: 1.6, marginBottom: '0.75rem' }}>
+                            <p style={{ fontSize: '21px', color: '#1a1a1a', lineHeight: 1.6, marginBottom: '0.75rem' }}>
                                 This ID is provided by Prolific and is required to receive payment.
                             </p>
                             <input
