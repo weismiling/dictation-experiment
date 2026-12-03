@@ -214,6 +214,10 @@
             const correctT = q.replace ? q.replace.t : (subs.length ? subs[subs.length - 1].t : null);
             const firstEnterT = subs.length ? subs[0].t : null;
             row['是否点替换'] = q.replaceClicked ? '是' : '否';
+            const RES = { first_try: '首次即对', revised_typed: '反馈后自己改对', replace: '点替换得到', unresolved: '未改对' };
+            row['最终答案来源'] = RES[q.resolution] || '';
+            row['反馈后首次修改（秒）'] = sec(q.feedbackToFirstEditMs);
+            row['反馈后修改次数'] = (typeof q.editsAfterFeedback === 'number') ? q.editsAfterFeedback : '';
             row['替换前答案'] = q.replace ? blank(q.replace.typedBefore) : '';
             row['音频播放次数'] = events.filter(e => e.type === 'audio').length;
             row['题目显示时间（东京）'] = fmtTime(q.shownAt);
@@ -241,17 +245,21 @@
 
     // ---------- ③ 参与者表 ----------
     const QLABELS = [
-        ['主测试错误题数（自评）', 'errors_count'],
+        ['主测试首次答错题数（自报，0–50）', 'errors_count'],
         ['拼写能力自评（1-7）', 'self_rating'],
         ['改正方式（A自己打出 / B看答案后Replace / C直接Replace，合计100）', 'correction'],
+        ['反馈让我看清错在哪里（1-7）', 'feedback_help'],
+        ['反馈令人困惑或挫败（1-7）', 'feedback_confusing'],
         ['偏好的反馈方式', 'feedback_pref'],
         ['偏好A的原因', 'reason_A'],
         ['偏好B的原因', 'reason_B'],
         ['平时使用拼写检查频率', 'spellcheck_freq'],
         ['作答时使用的辅助工具', 'tools_used'],
         ['第二部分答题信心（1-7）', 'confidence_part2'],
+        ['测试整体难度（1-7）', 'difficulty'],
         ['音频清晰度（1-5）', 'audio_clear'],
         ['播放问题说明', 'audio_problem'],
+        ['已阅读后测邀请信息（勾选）', 'understood_followup'],
         ['其他意见', 'comments'],
     ];
 
@@ -299,6 +307,8 @@
             : (list.length ? `未完成（已答 ${answered(list)} 题）` : '未开始');
         const rate = s => (s ? blank(s.accuracy) : '');
         const correct = s => (s ? blank(s.correctAnswers) : '');
+        // 日志中的首次错误数：首次 Enter 即错误的题数
+        const firstErr = list => list.filter(q => q.submissions && q.submissions[0] && q.submissions[0].correct === false).length;
 
         return [...map.values()]
             .sort((a, b) => (a.group || '').localeCompare(b.group || '') || (a.id || '').localeCompare(b.id || ''))
@@ -316,14 +326,19 @@
                     '问卷': p.qParts.length >= 2 ? '完成' : (p.qParts.length ? `部分完成（缺 ${p.qParts.includes('A') ? 'B' : 'A'}）` : '未完成'),
                     '主测试完成时间（东京）': fmtTime(s.completedAt),
                     '主测试总时长（分）': s.totalDurationMs ? (s.totalDurationMs / 60000).toFixed(1) : '',
-                    '主测试正确数': correct(p.mainSum),
-                    '主测试正确率（%）': rate(p.mainSum),
                     '主测试第一次即正确题数': blank(s.firstTryCorrect),
+                    '主测试反馈后自己改对题数': blank(s.revisedTypedCount),
                     '主测试替换次数': blank(s.replaceCount),
+                    '主测试点替换得到正确题数': blank(s.replaceCorrectCount),
+                    '主测试自己改对正确率（%）': blank(s.accuracySelfCorrected),
+                    '主测试首次错误数（日志）': p.main.length ? firstErr(p.main) : '',
+                    '错误数自评（自报）': (ans.errors_count !== undefined && ans.errors_count !== '') ? ans.errors_count : '',
+                    '错误数自评偏差（自报-日志，正=高估）': (p.main.length && ans.errors_count !== undefined && ans.errors_count !== '' && !isNaN(Number(ans.errors_count))) ? (Number(ans.errors_count) - firstErr(p.main)) : '',
                     '即时后测正确数': correct(p.postSum),
                     '即时后测正确率（%）': rate(p.postSum),
                     '延迟测试正确数': correct(p.delSum),
                     '延迟测试正确率（%）': rate(p.delSum),
+                    '即时后测完成时间（东京）': fmtTime(ps.completedAt),
                     '即时后测总时长（分）': ps.totalDurationMs ? (ps.totalDurationMs / 60000).toFixed(1) : '',
                     '即时后测第一次即正确题数': blank(ps.firstTryCorrect),
                     '即时后测修改过的题数': blank(ps.revisedCount),
