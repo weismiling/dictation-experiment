@@ -449,7 +449,7 @@
               items: ['I typed the correct spelling myself',
                       'I looked at the correct spelling, then clicked "Replace with correct spelling"',
                       'I clicked "Replace with correct spelling" without looking at the correct spelling'] },
-            { id: 'feedback_pref', type: 'single', text: 'Which kind of spelling feedback do you prefer?',
+            { id: 'feedback_pref', type: 'single', text: 'Which kind of spelling feedback do you prefer? Below are two possible feedback designs. Please look at both before answering.',
               options: [
                   { value: 'A', label: 'Picture A: shows which letter is wrong', img: FB_IMG_A },
                   { value: 'B', label: 'Picture B: underlines the whole word, without showing which letter is wrong', img: FB_IMG_B },
@@ -464,9 +464,13 @@
               text: 'Why did you prefer Picture B? (select all that apply)',
               options: ['I can find the mistake myself, so I remember it better', 'I do not want to see exactly where the mistake is', 'It looks cleaner and simpler',
                         { value: 'other', label: 'Other:', other: true }] },
-            { id: 'feedback_help', type: 'single', text: 'The feedback helped me see exactly where my mistake was.',
+            { id: 'fb_understand', type: 'single', text: 'The feedback I saw in Part 1 was easy to understand.',
               options: ['1 - Strongly disagree', '2', '3', '4', '5', '6', '7 - Strongly agree'] },
-            { id: 'feedback_confusing', type: 'single', text: 'The feedback was confusing or frustrating to use.',
+            { id: 'fb_helpful', type: 'single', text: 'The feedback I saw in Part 1 helped me know how to correct my mistakes.',
+              options: ['1 - Strongly disagree', '2', '3', '4', '5', '6', '7 - Strongly agree'] },
+            { id: 'fb_burden', type: 'single', text: 'Seeing the feedback in Part 1 was tiring or distracting.',
+              options: ['1 - Strongly disagree', '2', '3', '4', '5', '6', '7 - Strongly agree'] },
+            { id: 'fb_willing', type: 'single', text: 'I would want this kind of feedback when I practice spelling in everyday learning.',
               options: ['1 - Strongly disagree', '2', '3', '4', '5', '6', '7 - Strongly agree'] },
             { id: 'spellcheck_freq', type: 'single', text: 'How often do you use a spell checker in your everyday writing?',
               options: ['Never', 'Rarely', 'Occasionally', 'Sometimes', 'Often', 'Very often', 'Always'] },
@@ -483,12 +487,11 @@
               options: ['1 - Very easy', '2', '3', '4', '5', '6', '7 - Very difficult'] },
             { id: 'audio_clear', type: 'single', text: 'How clear was the audio?',
               options: ['1 - Very unclear', '2', '3', '4', '5 - Very clear'] },
-            { id: 'audio_problem', type: 'text', optional: true, text: 'If you had any playback problems, please describe them.' },
             { id: 'attention', type: 'single', text: 'To show you are paying attention, please select "Somewhat agree".',
               options: ['Strongly disagree', 'Disagree', 'Neither agree nor disagree', 'Somewhat agree', 'Strongly agree'] },
             { id: 'understood_followup', type: 'multi', exclusive: 'none', text: 'Follow-up test information (please read and tick the box).',
               options: [{ value: 'yes', label: 'I understand that I may be invited to a short follow-up test about 2 weeks later (about 15 minutes).' }] },
-            { id: 'comments', type: 'text', optional: true, text: 'Any other comments about the experiment?' },
+            { id: 'comments', type: 'text', optional: true, text: 'Any other comments about the experiment? (You can also describe any playback or audio problems here.)' },
         ];
 
         // 问卷完成后跳转到 Prolific 完成页面（把 XXXXXXXX 替换为你的完成码）
