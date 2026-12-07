@@ -281,7 +281,7 @@
             { word: "noticeable", sentence: "Plant growth is most ________ in spring and early summer." },
             { word: "privilege", sentence: "I had the ________ of interviewing Picasso in the 1960s." },
             { word: "questionnaire", sentence: "Visitors to the country have been asked to fill out a detailed ________." },
-            { word: "pronunciation", sentence: "There are two different ________ of this word." },
+            { word: "pronunciation", sentence: "There are two different ________s of this word." },
             { word: "accommodate", sentence: "The new stadium was built to ________ more than fifty thousand fans." },
             { word: "acknowledge", sentence: "The manager had to ________ that the project was behind schedule." },
             { word: "acquaintance", sentence: "We are only casual ________s; we met once at a friend's wedding." },
@@ -386,35 +386,30 @@
 
         // 实验结束后的问卷（题目和选项可直接修改）
         // type: 'single' 单选，'text' 文本；optional: true 为可选题
-        const QUESTIONNAIRE = [
-            { id: 'age', type: 'single', text: 'What is your age group?',
-              options: ['18-24', '25-34', '35-44', '45-54', '55 or older', 'Prefer not to say'] },
-            { id: 'gender', type: 'single', text: 'What is your gender?',
-              options: ['Female', 'Male', 'Non-binary / other', 'Prefer not to say'] },
-            { id: 'native_language', type: 'text', text: 'What is your first (native) language?' },
-            { id: 'english_level', type: 'single', text: 'How would you rate your English proficiency?',
-              options: ['Beginner', 'Elementary', 'Intermediate', 'Upper-intermediate', 'Advanced', 'Native-like'] },
-            { id: 'english_years', type: 'single', text: 'For how many years have you studied English?',
-              options: ['Less than 3 years', '3-6 years', '7-10 years', 'More than 10 years'] },
-            { id: 'english_use', type: 'single', text: 'How often do you read or write in English?',
-              options: ['Rarely', 'About once a week', 'Several times a week', 'Every day'] },
-            { id: 'audio_device', type: 'single', text: 'What did you use to listen to the audio?',
-              options: ['Headphones or earphones', 'External speakers', 'Laptop or device built-in speakers', 'Other'] },
-            { id: 'noise', type: 'single', text: 'How noisy was your environment during the experiment?',
-              options: ['Very quiet', 'Somewhat quiet', 'Some background noise', 'Noisy'] },
-            { id: 'tool_use', type: 'single', text: 'During the task, did you use any other tool (dictionary, translator, spellchecker, AI tool)?',
-              options: ['Never', 'Once or twice', 'Several times', 'Frequently'] },
-            { id: 'difficulty', type: 'single', text: 'How difficult was the task overall?',
-              options: ['1 - Very easy', '2', '3', '4', '5 - Very difficult'] },
-            { id: 'confidence', type: 'single', text: 'How confident were you in your spelling overall?',
-              options: ['1 - Not confident at all', '2', '3', '4', '5 - Very confident'] },
-            { id: 'replace_helpful', type: 'single', text: 'How helpful was the "Replace with correct spelling" button?',
-              options: ['Not helpful', 'Somewhat helpful', 'Very helpful', 'I did not use it'] },
-            { id: 'technical', type: 'single', text: 'Did you experience any technical problems?',
-              options: ['No problems', 'Audio did not play', 'The page was slow or froze', 'Other'] },
-            { id: 'attention', type: 'single', text: 'To show you are paying attention, please select "Somewhat agree".',
+        const QUESTIONNAIRE_D = [
+            { id: 'practice', type: 'single', text: 'Between the two sessions, did you practise or study these spellings?',
+              options: ['No', 'A little', 'A lot'] },
+            { id: 'practice_how', type: 'multi', exclusive: 'none', showIf: a => a.practice && a.practice !== 'No',
+              text: 'If yes, what did you do? (select all that apply)',
+              options: ['Used a spell checker', 'Looked up words in a dictionary', 'Practised writing the words',
+                        'I did not look anything up, but I paid more attention when reading or seeing the words',
+                        { value: 'other', label: 'Other:', other: true }] },
+            { id: 'recall_fb', type: 'single', text: 'When I was unsure of a spelling, I thought back to the feedback I saw in Part 1.',
+              options: ['1 - Strongly disagree', '2', '3', '4', '5', '6', '7 - Strongly agree'] },
+            { id: 'fb_remember_fu', type: 'single', text: 'The feedback in Part 1 helped me remember the correct spellings.',
+              options: ['1 - Strongly disagree', '2', '3', '4', '5', '6', '7 - Strongly agree'] },
+            { id: 'tools_fu', type: 'multi', exclusive: 'none', text: 'While answering, did you use any of these? (select all that apply)',
+              options: [{ value: 'none', label: 'None' }, 'Spell checker', 'Search engine or dictionary', 'Browser extension',
+                        { value: 'other', label: 'Other:', other: true }] },
+            { id: 'audio_fu', type: 'single', text: 'How clear was the audio?',
+              options: ['1 - Very unclear', '2', '3', '4', '5 - Very clear'] },
+            { id: 'confidence_fu', type: 'single', text: 'How confident were you in your answers?',
+              options: ['1 - Not confident at all', '2', '3', '4', '5', '6', '7 - Very confident'] },
+            { id: 'difficulty_fu', type: 'single', text: 'How difficult was the spelling test overall?',
+              options: ['1 - Very easy', '2', '3', '4', '5', '6', '7 - Very difficult'] },
+            { id: 'attention_fu', type: 'single', text: 'To show you are paying attention, please select "Somewhat agree".',
               options: ['Strongly disagree', 'Disagree', 'Neither agree nor disagree', 'Somewhat agree', 'Strongly agree'] },
-            { id: 'comments', type: 'text', optional: true, text: 'Any comments about the experiment?' },
+            { id: 'comments_fu', type: 'text', optional: true, text: 'Any other comments about the experiment?' },
         ];
 
         // 问卷完成后跳转到 Prolific 完成页面（把 XXXXXXXX 替换为你的完成码）
@@ -499,15 +494,151 @@
                 }
             }, [stage, summary, uploadState.pending]);
 
-            const handleSubmitQuestionnaire = () => {
+            const normOpt = o => (typeof o === 'string' ? { value: o, label: o } : o);
+            const otherOf = q => (q.options || []).map(normOpt).find(o => o.other);
+            const isAnsweredQ = (q, a) => {
+                if (q.optional) return true;
+                if (q.showIf && !q.showIf(a)) return true;
+                const v = a[q.id];
+                if (q.type === 'text') return !!(v && v.trim());
+                if (q.type === 'number') {
+                    return v !== undefined && v !== '' && Number(v) >= q.min && Number(v) <= q.max;
+                }
+                if (q.type === 'constant') {
+                    return Array.isArray(v) && v.length === q.items.length && v.every(x => x !== '' && x !== undefined)
+                        && v.reduce((s, x) => s + Number(x), 0) === 100;
+                }
+                const oth = otherOf(q);
+                const needsOther = !!(oth && (q.type === 'multi' ? (Array.isArray(v) && v.includes(oth.value)) : v === oth.value));
+                if (q.type === 'multi') {
+                    if (!Array.isArray(v) || v.length === 0) return false;
+                } else if (!v) {
+                    return false;
+                }
+                return !(needsOther && !((a[q.id + '_other'] || '').trim()));
+            };
+            const toggleMulti = (q, value) => {
+                setAnswers(prev => {
+                    const cur = Array.isArray(prev[q.id]) ? prev[q.id] : [];
+                    let next;
+                    if (cur.includes(value)) next = cur.filter(v => v !== value);
+                    else if (value === q.exclusive) next = [value];
+                    else next = [...cur.filter(v => v !== q.exclusive), value];
+                    return { ...prev, [q.id]: next };
+                });
+            };
+            const renderInput = q => {
+                if (q.type === 'text') {
+                    return (
+                        <textarea
+                            value={answers[q.id] || ''}
+                            onChange={e => setAnswers(prev => ({ ...prev, [q.id]: e.target.value }))}
+                            style={{ width: '100%', minHeight: '80px', padding: '8px', fontSize: '16px', boxSizing: 'border-box' }}
+                        />
+                    );
+                }
+                if (q.type === 'number') {
+                    return (
+                        <input
+                            type="number" min={q.min} max={q.max} name={q.id}
+                            value={answers[q.id] === undefined ? '' : answers[q.id]}
+                            onChange={e => setAnswers(prev => ({ ...prev, [q.id]: e.target.value }))}
+                            style={{ width: '120px', fontSize: '16px', padding: '6px' }}
+                        />
+                    );
+                }
+                if (q.type === 'constant') {
+                    const vals = Array.isArray(answers[q.id]) ? answers[q.id] : q.items.map(() => '');
+                    const total = vals.reduce((s, x) => s + (Number(x) || 0), 0);
+                    return (
+                        <div>
+                            {q.items.map((item, i) => (
+                                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '6px 0', fontSize: '16px' }}>
+                                    <input
+                                        type="number" min="0" max="100" value={vals[i]}
+                                        onChange={e => { const nv = [...vals]; nv[i] = e.target.value; setAnswers(prev => ({ ...prev, [q.id]: nv })); }}
+                                        style={{ width: '90px', fontSize: '16px', padding: '6px' }}
+                                    />
+                                    <span>%&nbsp;&nbsp;{item}</span>
+                                </div>
+                            ))}
+                            <div style={{ fontSize: '15px', marginTop: '6px', color: total === 100 ? '#2e7d32' : '#d32f2f' }}>
+                                Total: {total} / 100
+                            </div>
+                        </div>
+                    );
+                }
+                const selected = q.type === 'multi' ? (Array.isArray(answers[q.id]) ? answers[q.id] : []) : null;
+                const isOn = o => (selected ? selected.includes(o.value) : answers[q.id] === o.value);
+                return (
+                    <div>
+                        {(q.options || []).map(normOpt).map(o => (
+                            <label key={o.value} style={{ display: 'block', padding: '5px 0', cursor: 'pointer', fontSize: '16px' }}>
+                                {q.type === 'multi'
+                                    ? <input type="checkbox" checked={isOn(o)} onChange={() => toggleMulti(q, o.value)} style={{ marginRight: '8px' }} />
+                                    : <input type="radio" name={q.id} value={o.value} checked={isOn(o)}
+                                        onChange={() => setAnswers(prev => ({ ...prev, [q.id]: o.value }))} style={{ marginRight: '8px' }} />}
+                                {o.label}
+                                {o.other && isOn(o) && (
+                                    <input
+                                        type="text"
+                                        value={answers[q.id + '_other'] || ''}
+                                        onChange={e => setAnswers(prev => ({ ...prev, [q.id + '_other']: e.target.value }))}
+                                        style={{ marginLeft: '8px', fontSize: '16px', padding: '4px' }}
+                                    />
+                                )}
+                                {o.img && (
+                                    <div style={{ marginTop: '6px' }}>
+                                        <img src={o.img} alt={o.label} style={{ width: '50%', border: '1px solid #ddd', borderRadius: '6px' }} />
+                                    </div>
+                                )}
+                            </label>
+                        ))}
+                    </div>
+                );
+            };
+            const renderQuestionnaire = (list, title, intro, onSubmit) => {
+                const visible = list.filter(q => !q.showIf || q.showIf(answers));
+                const allDone = list.every(q => isAnsweredQ(q, answers));
+                return (
+                    <div className="container">
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div className="progress-bar" style={{ visibility: 'hidden' }}></div>
+                        <div className="card">
+                            <h2 style={{ marginBottom: '0.5rem' }}>{title}</h2>
+                            <p style={{ fontSize: '16px', color: '#1a1a1a', marginBottom: '1.5rem', lineHeight: 1.6 }}>{intro}</p>
+                            {visible.map((q, idx) => (
+                                <div key={q.id} style={{ marginBottom: '1.5rem' }}>
+                                    <div style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '17px' }}>
+                                        {idx + 1}. {q.text}{q.optional ? ' (optional)' : ''}
+                                    </div>
+                                    {renderInput(q)}
+                                </div>
+                            ))}
+                            <button className="button-primary" onClick={onSubmit} disabled={!allDone} style={{ width: '100%', marginTop: '1rem' }}>
+                                Submit and continue
+                            </button>
+                        </div>
+                    </div>
+                );
+            };
+            const submitQuestionnaire = part => {
+                const list = QUESTIONNAIRE_D;
+                const clean = {};
+                list.forEach(q => {
+                    if (q.showIf && !q.showIf(answers)) return;   // 隐藏的题目不记录
+                    if (answers[q.id] !== undefined) clean[q.id] = answers[q.id];
+                    if (answers[q.id + '_other'] !== undefined) clean[q.id + '_other'] = answers[q.id + '_other'];
+                });
                 enqueueUpload({
                     type: 'questionnaire',
+                    part: part,
                     group: 'delayed',
                     prolificId: prolificId.current,
                     studyId: studyInfo.current.studyId,
                     sessionId: studyInfo.current.sessionId,
                     completedAt: Date.now(),
-                    answers: answers,
+                    answers: clean,
                 });
                 setStage('saving');
             };
@@ -658,7 +789,7 @@
                     };
                     enqueueUpload(finalPost);
                     setSummary(finalPost);
-                    setStage('saving');
+                    setStage('questionnaireD');
                 } else {
                     const nextIdx = currentIndex + 1;
                     const nextAnswer = postAnswers.current[nextIdx];
@@ -817,24 +948,25 @@
             // ========== 说明页 + Prolific ID 输入 ==========
             if (stage === 'intro') {
                 return (
-                    <div className="container page-lower">
-                        <div className="banner-title">Follow-up Spelling Test</div>
+                    <div className="container">
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div style={{ height: '4px', marginBottom: '1.5rem' }}></div>
                         <div className="card">
-                            <h2 style={{ marginBottom: '1.25rem' }}>Welcome to the Follow-up Spelling Test</h2>
+                            <h2 style={{ marginBottom: '1.25rem' }}>Welcome to the Audio Listening Experiment</h2>
 
                             <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}><b>Time:</b> about 15 minutes</p>
-                            <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}>Please use a desktop computer, with headphones, in a quiet place.</p>
+                            <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}>Please use <b>a desktop computer, with headphones,</b> in a quiet place.</p>
 
-                            <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}>You will hear 50 words and type each one into a sentence. There is no feedback in this test.</p>
+                            <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}>You will hear 50 words and type each one into a sentence. There is <b>no feedback</b> in this test.</p>
 
                             <p style={{ fontSize: '21px', lineHeight: 1.6, marginBottom: '0.75rem' }}>The audio plays automatically when each question appears. If it does not play, click "Play Audio". You can replay it as many times as you like.</p>
 
                                                         <h3 style={{ fontSize: '21px', marginBottom: '0.5rem' }}>Notes:</h3>
                             <ul style={{ paddingLeft: '1.25rem', lineHeight: 1.8, fontSize: '21px', marginBottom: '1.25rem' }}>
                                 <li>Keep a stable internet connection.</li>
-                                <li><b>Do not refresh the page. Complete the study in one session.</b></li>
+                                <li><b><u>Do not refresh the page.</u></b> Complete the study in one session.</li>
                                 <li>While answering, do not use a spell checker, reference materials, or look up words online.</li>
-                                <li>Your answers and the timing of your typing and clicks are recorded for research only.</li>
+                                <li><b><u>Your answers and the timing of your typing and clicks are recorded for research only.</u></b></li>
                             </ul>
 
                             <h3 style={{ fontSize: '21px', marginBottom: '0.5rem' }}>🆔 Please enter your Prolific ID:</h3>
@@ -861,56 +993,11 @@
                 );
             }
 
-            // ========== 实验后问卷 ==========
-            if (stage === 'questionnaire') {
-                const allAnswered = QUESTIONNAIRE.every(q => q.optional || (answers[q.id] && answers[q.id] !== ''));
-                return (
-                    <div className="container">
-                        <div className="banner-title">Follow-up Spelling Test</div>
-                        <div className="card">
-                            <h2 style={{ marginBottom: '0.5rem' }}>Final Questionnaire</h2>
-                            <p style={{ fontSize: '15px', color: '#1a1a1a', marginBottom: '1.5rem' }}>
-                                Please answer the following questions. Questions marked "optional" can be left blank.
-                            </p>
-                            {QUESTIONNAIRE.map((q, idx) => (
-                                <div key={q.id} style={{ marginBottom: '1.5rem' }}>
-                                    <div style={{ fontWeight: 600, marginBottom: '0.5rem' }}>
-                                        {idx + 1}. {q.text}{q.optional ? ' (optional)' : ''}
-                                    </div>
-                                    {q.type === 'text' ? (
-                                        <textarea
-                                            value={answers[q.id] || ''}
-                                            onChange={(e) => setAnswers(prev => ({ ...prev, [q.id]: e.target.value }))}
-                                            style={{ width: '100%', minHeight: '80px', padding: '8px', fontSize: '16px', boxSizing: 'border-box' }}
-                                        />
-                                    ) : (
-                                        q.options.map(opt => (
-                                            <label key={opt} style={{ display: 'block', padding: '5px 0', cursor: 'pointer', fontSize: '16px' }}>
-                                                <input
-                                                    type="radio"
-                                                    name={q.id}
-                                                    value={opt}
-                                                    checked={answers[q.id] === opt}
-                                                    onChange={() => setAnswers(prev => ({ ...prev, [q.id]: opt }))}
-                                                    style={{ marginRight: '8px' }}
-                                                />
-                                                {opt}
-                                            </label>
-                                        ))
-                                    )}
-                                </div>
-                            ))}
-                            <button
-                                className="button-primary"
-                                onClick={handleSubmitQuestionnaire}
-                                disabled={!allAnswered}
-                                style={{ width: '100%', marginTop: '1rem' }}
-                            >
-                                Submit and continue
-                            </button>
-                        </div>
-                    </div>
-                );
+            // ========== 延迟测试后问卷 ==========
+            if (stage === 'questionnaireD') {
+                return renderQuestionnaire(QUESTIONNAIRE_D, 'Follow-up questionnaire',
+                    'Please answer these questions about the follow-up test. Questions marked "optional" can be left blank.',
+                    () => submitQuestionnaire('D'));
             }
 
             // ========== 保存中 → 自动跳转 Prolific ==========
@@ -918,7 +1005,8 @@
                 const failed = uploadState.pending > 0 && uploadState.sending === 0;
                 return (
                     <div className="container">
-                        <div className="banner-title">Follow-up Spelling Test</div>
+                        <div className="part-bar">Audio Listening Experiment</div>
+                        <div className="progress-bar" style={{ visibility: 'hidden' }}></div>
                         <div className="card">
                             <div className="completion-screen">
                                 <h2>Saving your responses...</h2>
@@ -947,7 +1035,7 @@
             // 答题页面
             return (
                 <div className="container">
-                    {stage === 'posttest' ? <div className="part-bar">Follow-up Test - Part 2</div> : <div className="part-bar">Follow-up Spelling Test - Part 1</div>}
+                    {stage === 'posttest' ? <div className="part-bar">Audio Listening Experiment - Follow-up Part 2</div> : <div className="part-bar">Audio Listening Experiment - Follow-up Part 1</div>}
 
                     <div className="progress-bar">
                         <div className="progress-fill" style={{ width: `${progress}%` }}></div>
