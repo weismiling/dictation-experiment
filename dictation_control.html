@@ -59,7 +59,7 @@
         }
 
         .question-number {
-            font-size: 14px;
+            font-size: 20px;
             color: #666;
             font-weight: 600;
             text-transform: uppercase;
@@ -1187,6 +1187,20 @@
 
                     <div className="card">
                         <div className="question-number">{stage === 'posttest' ? 'Post-test · ' : ''}Question {currentIndex + 1} of {QUESTIONS.length}</div>
+                        {stage !== 'posttest' && (
+                            <div style={{ margin: '0 0 14px 0', padding: '12px 14px', background: '#fff4e5', borderLeft: '5px solid #005f5f', borderRadius: '6px', fontSize: '17px', lineHeight: 1.5, color: '#1a1a1a' }}>
+                                <div style={{ fontWeight: 700, marginBottom: '6px' }}>How to answer:</div>
+                                <div>1. After typing, press <u><b>"Enter"</b></u> to check your answer.</div>
+                                <div style={{ marginTop: '6px' }}>2. If wrong, correct it <u><b>in the answer box</b></u> yourself, or click <u><b>"Replace with correct spelling"</b></u>.</div>
+                            </div>
+                        )}
+                        {stage === 'posttest' && (
+                            <div style={{ margin: '0 0 14px 0', padding: '12px 14px', background: '#fff4e5', borderLeft: '5px solid #005f5f', borderRadius: '6px', fontSize: '17px', lineHeight: 1.5, color: '#1a1a1a' }}>
+                                <div style={{ fontWeight: 700, marginBottom: '6px' }}>How to answer:</div>
+                                <div>1. After typing, press <u><b>"Enter"</b></u> to go to the next question.</div>
+                                <div style={{ marginTop: '6px' }}>2. To change an earlier answer, use the <u><b>"Previous question"</b></u> button.</div>
+                            </div>
+                        )}
 
                         <div className="audio-controls">
                             <button 
